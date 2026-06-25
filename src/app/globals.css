@@ -1,0 +1,446 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   APEX — Design System
+   Dark, sharp, premium. Built for high performers.
+   ============================================ */
+
+:root {
+  --background: #05050A;
+  --text: #EEEEF0;
+  --text-secondary: rgba(238, 238, 240, 0.4);
+  --text-muted: rgba(238, 238, 240, 0.3);
+  --card-bg: #0D0D14;
+  --card-border: rgba(255, 255, 255, 0.07);
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.07);
+  --glass-strong-bg: rgba(10, 10, 18, 0.88);
+  --glass-strong-border: rgba(255, 255, 255, 0.09);
+  --divider-bg: linear-gradient(90deg, transparent, rgba(255,255,255,0.06) 30%, rgba(255,255,255,0.06) 70%, transparent);
+  --briefing-card-bg: linear-gradient(145deg, rgba(99, 102, 241, 0.09), rgba(139, 92, 246, 0.05), rgba(17, 17, 27, 0.8));
+  --briefing-card-border: rgba(99, 102, 241, 0.2);
+  --alert-bg: rgba(251, 113, 133, 0.08);
+  --alert-text: #FECDD3;
+  --heatmap-empty: rgba(255, 255, 255, 0.04);
+}
+
+.light {
+  --background: #F4F4F6;
+  --text: #18181B;
+  --text-secondary: rgba(24, 24, 27, 0.6);
+  --text-muted: rgba(24, 24, 27, 0.4);
+  --card-bg: #FFFFFF;
+  --card-border: rgba(9, 9, 11, 0.08);
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(9, 9, 11, 0.08);
+  --glass-strong-bg: rgba(255, 255, 255, 0.95);
+  --glass-strong-border: rgba(9, 9, 11, 0.12);
+  --divider-bg: linear-gradient(90deg, transparent, rgba(9,9,11,0.06) 30%, rgba(9,9,11,0.06) 70%, transparent);
+  --briefing-card-bg: linear-gradient(145deg, rgba(99, 102, 241, 0.04), rgba(139, 92, 246, 0.02), #FFFFFF);
+  --briefing-card-border: rgba(99, 102, 241, 0.15);
+  --alert-bg: rgba(251, 113, 133, 0.12);
+  --alert-text: #9F1239;
+  --heatmap-empty: rgba(9, 9, 11, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--background);
+  color: var(--text);
+  height: 100%;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.01em;
+}
+
+::-webkit-scrollbar { width: 0; height: 0; }
+
+::selection {
+  background: rgba(99, 102, 241, 0.35);
+  color: #fff;
+}
+
+/* ============ KEYFRAMES ============ */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slide-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes fire {
+  0%, 100% { transform: scaleY(1) rotate(-1deg); }
+  50% { transform: scaleY(1.08) rotate(1deg); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); }
+  70% { box-shadow: 0 0 0 12px rgba(99, 102, 241, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* ============ UTILITY ANIMATIONS ============ */
+
+.animate-float      { animation: float 3.5s ease-in-out infinite; }
+.animate-shimmer    { animation: shimmer 2s linear infinite; }
+.animate-fade-up    { animation: fade-up 0.4s ease-out forwards; }
+.animate-scale-in   { animation: scale-in 0.3s ease-out forwards; }
+.animate-slide-up   { animation: slide-up 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.animate-fire       { animation: fire 0.7s ease-in-out infinite; }
+.animate-spin-slow  { animation: spin-slow 10s linear infinite; }
+.animate-pulse-ring { animation: pulse-ring 2s ease-out infinite; }
+.animate-gradient   { animation: gradient-shift 5s ease infinite; background-size: 200% 200%; }
+
+/* ============ GLASS ============ */
+
+/* Subtle glass — surface cards */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+}
+
+/* Stronger glass — nav bar, modals */
+.glass-strong {
+  background: var(--glass-strong-bg);
+  backdrop-filter: blur(48px);
+  -webkit-backdrop-filter: blur(48px);
+  border: 1px solid var(--glass-strong-border);
+}
+
+/* ============ GRADIENT TEXT ============ */
+
+/* Apex brand gradient: deep blue → indigo → violet */
+.gradient-text {
+  background: linear-gradient(135deg, #818CF8, #A78BFA, #C084FC);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* High-contrast for hero text */
+.gradient-text-sharp {
+  background: linear-gradient(120deg, #fff 0%, #C7D2FE 60%, #A5B4FC 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Green — execution / success */
+.gradient-text-green {
+  background: linear-gradient(135deg, #34D399, #10B981);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============ SKELETON ============ */
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.04) 25%,
+    rgba(255,255,255,0.08) 50%,
+    rgba(255,255,255,0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ============ LAYOUT HELPERS ============ */
+
+.pb-safe { padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
+.pt-safe { padding-top:    max(1rem,   env(safe-area-inset-top)); }
+
+.scroll-area {
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ============ MODAL BACKDROP ============ */
+
+.modal-backdrop {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ============ SURFACE CARDS ============ */
+
+/* Primary card — strong border, slight background */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+}
+
+/* Hover state */
+.card-hover:hover {
+  border-color: rgba(255, 255, 255, 0.13);
+  background: #101018;
+}
+
+/* ============ APEX ACCENT COLORS ============ */
+
+/* Primary: Indigo */
+.accent-indigo  { color: #818CF8; }
+.bg-indigo-dim  { background: rgba(99, 102, 241, 0.12); }
+.border-indigo  { border-color: rgba(99, 102, 241, 0.3); }
+
+/* Success: Emerald */
+.accent-emerald { color: #34D399; }
+.bg-emerald-dim { background: rgba(52, 211, 153, 0.1); }
+
+/* Warning: Amber */
+.accent-amber   { color: #FBBF24; }
+.bg-amber-dim   { background: rgba(251, 191, 36, 0.1); }
+
+/* Danger: Rose */
+.accent-rose    { color: #FB7185; }
+.bg-rose-dim    { background: rgba(251, 113, 133, 0.1); }
+
+/* ============ GLOW EFFECTS ============ */
+
+.glow-indigo  { box-shadow: 0 0 24px rgba(99,  102, 241, 0.35), 0 0 60px rgba(99,  102, 241, 0.1); }
+.glow-emerald { box-shadow: 0 0 24px rgba(52,  211, 153, 0.35); }
+.glow-amber   { box-shadow: 0 0 24px rgba(251, 191,  36, 0.3); }
+
+/* ============ TYPOGRAPHY ============ */
+
+/* Mono numbers */
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+/* Tight tracking for headlines */
+.headline { letter-spacing: -0.03em; font-weight: 700; }
+
+/* Uppercase micro-label */
+.label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(238, 238, 240, 0.35);
+}
+
+/* ============ APEX DIVIDER ============ */
+
+.divider {
+  height: 1px;
+  background: var(--divider-bg);
+}
+
+/* ============ INTERACTIVE ============ */
+
+.tap-scale { transition: transform 0.1s ease; }
+.tap-scale:active { transform: scale(0.97); }
+
+.press {
+  transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1),
+              opacity 0.12s ease;
+}
+.press:active { transform: scale(0.95); opacity: 0.85; }
+
+/* ============ PRIORITY COLORS ============ */
+
+.priority-urgent { --p-color: #FB7185; }
+.priority-high   { --p-color: #FB923C; }
+.priority-medium { --p-color: #FBBF24; }
+.priority-low    { --p-color: #6B7280; }
+
+/* ============ APEX LOGO MARK ============ */
+
+.apex-mark {
+  background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 50%, #A78BFA 100%);
+  box-shadow: 0 0 32px rgba(99, 102, 241, 0.5),
+              inset 0 1px 0 rgba(255,255,255,0.15);
+}
+
+/* ============ NOISE TEXTURE (subtle premium feel) ============ */
+
+.noise {
+  position: relative;
+}
+.noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* ============ STATUS DOT ============ */
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+/* ============ XP BURST ============ */
+
+@keyframes xp-burst {
+  0%   { opacity: 1; transform: translateY(0)   scale(1);   }
+  100% { opacity: 0; transform: translateY(-52px) scale(1.4); }
+}
+.xp-burst { animation: xp-burst 0.9s ease-out forwards; pointer-events: none; }
+
+/* ============ LIGHT THEME OVERRIDES ============ */
+.light {
+  color: #18181B;
+}
+
+/* Text color overrides */
+.light .text-white,
+.light .text-white\/90,
+.light .text-white\/85,
+.light .text-white\/80 {
+  color: #18181B !important;
+}
+
+.light .text-white\/70,
+.light .text-white\/60,
+.light .text-white\/50,
+.light .text-white\/40,
+.light .text-white\/30,
+.light .text-white\/20,
+.light .text-white\/10 {
+  color: var(--text-secondary) !important;
+}
+
+/* Background overrides */
+.light .bg-\[\#141421\],
+.light .bg-\[\#0d0d18\],
+.light .bg-\[\#0D0D14\],
+.light .bg-white\/\[0\.02\],
+.light .bg-white\/\[0\.03\],
+.light .bg-white\/\[0\.04\],
+.light .bg-white\/\[0\.05\],
+.light .bg-white\/\[0\.06\],
+.light .bg-white\/\[0\.08\] {
+  background-color: var(--card-bg) !important;
+}
+
+.light .bg-white\/\[0\.01\] {
+  background-color: rgba(9, 9, 11, 0.01) !important;
+}
+
+/* Border overrides */
+.light .border-white\/\[0\.07\],
+.light .border-white\/\[0\.04\],
+.light .border-white\/\[0\.06\],
+.light .border-white\/\[0\.08\],
+.light .border-white\/\[0\.09\],
+.light .border-white\/10,
+.light .border-white\/\[0\.1\],
+.light .border-white\/\[0\.12\] {
+  border-color: var(--glass-border) !important;
+}
+
+.light .border-white\/20,
+.light .border-white\/\[0\.2\] {
+  border-color: rgba(9, 9, 11, 0.12) !important;
+}
+
+/* Inputs and textareas */
+.light input[type="text"],
+.light input[type="date"],
+.light select,
+.light textarea {
+  background-color: rgba(9, 9, 11, 0.04) !important;
+  border-color: rgba(9, 9, 11, 0.12) !important;
+  color: #18181B !important;
+}
+
+.light input[type="text"]::placeholder {
+  color: rgba(9, 9, 11, 0.4) !important;
+}
+
+/* Modals, popups, specific elements */
+.light .glass-strong {
+  background: var(--glass-strong-bg) !important;
+  border-color: var(--glass-strong-border) !important;
+}
+
+.light .glass {
+  background: var(--glass-bg) !important;
+  border-color: var(--glass-border) !important;
+}
+
+.light .card-hover:hover {
+  background-color: rgba(9, 9, 11, 0.015) !important;
+  border-color: rgba(9, 9, 11, 0.15) !important;
+}
+
+.light .hover\:bg-white\/\[0\.08\]:hover {
+  background-color: rgba(9, 9, 11, 0.06) !important;
+}
+
+.light .hover\:border-white\/\[0\.12\]:hover {
+  border-color: rgba(9, 9, 11, 0.16) !important;
+}
+
+/* Scrollbar visibility on light */
+.light ::-webkit-scrollbar-thumb {
+  background: rgba(9, 9, 11, 0.18) !important;
+}
+
+/* Custom Toggle Track colors */
+.bg-toggle-track {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+.light .peer:not(:checked) ~ .bg-toggle-track {
+  background-color: rgba(9, 9, 11, 0.1) !important;
+}
